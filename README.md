@@ -87,7 +87,7 @@ Add the server to your MCP settings file:
  "mcpServers": {
   "deno-tools": {
    "command": "node",
-   "args": ["/path/to/deno-mcp-tools/build/index.js"]
+   "args": ["/path/to/deno-mcp/build/index.js"]
   }
  }
 }
@@ -100,7 +100,7 @@ Add the server to your MCP settings file:
  "mcpServers": {
   "deno-tools": {
    "command": "node",
-   "args": ["/path/to/deno-mcp-tools/build/index.js"]
+   "args": ["/path/to/deno-mcp/build/index.js"]
   }
  }
 }
@@ -112,7 +112,7 @@ Add the server to your MCP settings file:
 {
  "mcpServers": {
   "deno-tools": {
-   "command": "deno-mcp-tools"
+   "command": "deno-mcp"
   }
  }
 }
@@ -234,8 +234,8 @@ Set environment variables for command execution:
 
 ```bash
 # Clone the repository
-git clone <repository-url>
-cd deno-mcp-tools
+git clone https://github.com/sudsarkar13/deno-mcp.git
+cd deno-mcp
 
 # Install dependencies
 npm install

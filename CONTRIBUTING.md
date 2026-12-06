@@ -36,7 +36,7 @@ This project adheres to a [Code of Conduct](CODE_OF_CONDUCT.md). By participatin
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/deno-mcp.git
-cd deno-mcp/deno-mcp-tools
+cd deno-mcp
 ```
 
 3. Add the upstream remote:

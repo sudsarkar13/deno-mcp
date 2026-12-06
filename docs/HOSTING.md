@@ -65,7 +65,7 @@ deno-mcp
 
 ```bash
 git clone https://github.com/sudsarkar13/deno-mcp.git
-cd deno-mcp/deno-mcp-tools
+cd deno-mcp
 ```
 
 2. **Install dependencies**:
@@ -219,7 +219,7 @@ docker run -d \
 1. **Use the provided Dockerfile**:
 
 ```bash
-cd deno-mcp-tools/examples/docker-examples
+cd deno-mcp/examples/docker-examples
 docker build -t deno-mcp:local .
 ```
 
@@ -238,7 +238,7 @@ docker run -d \
 1. **Use the provided docker-compose.yml**:
 
 ```bash
-cd deno-mcp-tools/examples/docker-examples
+cd deno-mcp/examples/docker-examples
 docker-compose up -d deno-mcp
 ```
 

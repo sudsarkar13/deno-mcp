@@ -33,7 +33,7 @@ Provide a comprehensive, secure, and user-friendly MCP server that exposes the c
 ### Project Structure
 
 ```directory
-deno-mcp-tools/
+deno-mcp/
 ├── src/
 │   ├── index.ts              # Main MCP server entry point
 │   ├── types/                # TypeScript definitions
@@ -234,8 +234,8 @@ Comprehensive TypeScript definitions for:
 1. **Fork the Repository**
 
    ```bash
-   git clone https://github.com/your-username/deno-mcp-tools.git
-   cd deno-mcp-tools
+   git clone https://github.com/your-username/deno-mcp.git
+   cd deno-mcp
    ```
 
 2. **Install Dependencies**
