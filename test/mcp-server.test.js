@@ -4,6 +4,7 @@
  */
 
 import { spawn } from 'child_process';
+import { readFileSync } from 'fs';
 import { test } from 'node:test';
 import { strict as assert } from 'node:assert';
 import { fileURLToPath } from 'url';
@@ -174,5 +175,33 @@ test('MCP Server - Should have build output available', async (t) => {
 
   } catch (error) {
     throw new Error(`Build output test failed: ${error.message}`);
+  }
+});
+
+test('MCP Server - Should report the package version', async () => {
+  const { version } = JSON.parse(readFileSync(join(projectRoot, 'package.json'), 'utf8'));
+  const serverProcess = spawn('node', [serverPath], { stdio: ['pipe', 'pipe', 'ignore'] });
+
+  try {
+    serverProcess.stdin.write(JSON.stringify({
+      jsonrpc: '2.0',
+      id: 1,
+      method: 'initialize',
+      params: {
+        protocolVersion: '2025-06-18',
+        capabilities: {},
+        clientInfo: { name: 'test', version: '1.0.0' }
+      }
+    }) + '\n');
+
+    let output = '';
+    for await (const chunk of serverProcess.stdout) {
+      output += chunk;
+      if (output.includes('\n')) break;
+    }
+
+    assert.strictEqual(JSON.parse(output).result.serverInfo.version, version);
+  } finally {
+    serverProcess.kill();
   }
 });

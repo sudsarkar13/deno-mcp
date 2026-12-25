@@ -26,6 +26,7 @@ import { dependencyTools } from "./tools/dependencies.js";
 import { compilationTools } from "./tools/compilation.js";
 import { utilityTools } from "./tools/utilities.js";
 import { checkDenoInstallation } from "./utils/command.js";
+import { VERSION } from "./utils/version.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -166,7 +167,7 @@ function initializeHttpMcpServer(): Promise<void> {
       httpMcpServer = new Server(
         {
           name: "@sudsarkar13/deno-mcp-http",
-          version: "1.0.9",
+          version: VERSION,
         },
         {
           capabilities: {
@@ -347,7 +348,7 @@ function handleHealthCheck(req: IncomingMessage, res: ServerResponse) {
     timestamp_ist: toISTString(),
     uptime: Math.floor((Date.now() - serverStartTime.getTime()) / 1000),
     server: MCP_SERVER_NAME,
-    version: process.env.npm_package_version || "1.0.9",
+    version: VERSION,
     node_version: process.version,
     memory: process.memoryUsage(),
     mcp_process: {
@@ -445,7 +446,7 @@ function handleStatus(req: IncomingMessage, res: ServerResponse) {
         <div class="info-grid">
             <div class="info-card">
                 <h3>Server Info</h3>
-                <p><strong>Version:</strong> ${process.env.npm_package_version || "1.0.9"}</p>
+                <p><strong>Version:</strong> ${VERSION}</p>
                 <p><strong>Node.js:</strong> ${process.version}</p>
                 <p><strong>Environment:</strong> ${process.env.NODE_ENV || "development"}</p>
                 <p><strong>Port:</strong> ${PORT}</p>

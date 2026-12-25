@@ -24,6 +24,7 @@ import { dependencyTools } from "./tools/dependencies.js";
 import { compilationTools } from "./tools/compilation.js";
 import { utilityTools } from "./tools/utilities.js";
 import { checkDenoInstallation } from "./utils/command.js";
+import { VERSION } from "./utils/version.js";
 
 /**
  * Combine all tool handlers
@@ -42,7 +43,7 @@ const allTools = {
 const server = new Server(
   {
     name: "@sudsarkar13/deno-mcp",
-    version: "1.0.9",
+    version: VERSION,
   },
   {
     capabilities: {
