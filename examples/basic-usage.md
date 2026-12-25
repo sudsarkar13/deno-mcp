@@ -4,11 +4,7 @@ This document provides practical examples of using the Deno MCP server with vari
 
 ## Prerequisites
 
-1. Install the MCP server:
-
-```bash
-npm install -g @sudsarkar13/deno-mcp
-```
+1. Install Node.js 18 or later. The configurations below start the server with `npx`, so it needs no separate install and updates automatically.
 
 2. Ensure Deno is installed on your system:
 
@@ -26,8 +22,8 @@ Add to your `claude_desktop_config.json`:
 {
  "mcpServers": {
   "deno-mcp": {
-   "command": "deno-mcp",
-   "args": [],
+   "command": "npx",
+   "args": ["-y", "@sudsarkar13/deno-mcp@latest"],
    "env": {
     "DENO_DIR": "/home/user/.deno",
     "PATH": "/home/user/.deno/bin:/usr/local/bin:/usr/bin:/bin"
@@ -46,8 +42,8 @@ Add to your `config.json`:
  "mcpServers": [
   {
    "name": "deno-mcp",
-   "command": "deno-mcp",
-   "args": []
+   "command": "npx",
+   "args": ["-y", "@sudsarkar13/deno-mcp@latest"]
   }
  ]
 }
@@ -213,20 +209,20 @@ The Deno MCP Server is available as Docker images from multiple registries with 
 
 ```bash
 # Pull and run latest version
-docker pull sudsarkar13/deno-mcp:1.0.9
-docker run -d --name deno-mcp-server sudsarkar13/deno-mcp:1.0.9
+docker pull sudsarkar13/deno-mcp:1.0.10
+docker run -d --name deno-mcp-server sudsarkar13/deno-mcp:1.0.10
 
 # Platform-specific deployment (Apple Silicon)
-docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/arm64
-docker run -d --name deno-mcp-server --platform linux/arm64 sudsarkar13/deno-mcp:1.0.9
+docker pull sudsarkar13/deno-mcp:1.0.10 --platform linux/arm64
+docker run -d --name deno-mcp-server --platform linux/arm64 sudsarkar13/deno-mcp:1.0.10
 ```
 
 #### GitHub Container Registry (GHCR)
 
 ```bash
 # Pull and run from GHCR
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
-docker run -d --name deno-mcp-server ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10
+docker run -d --name deno-mcp-server ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10
 ```
 
 #### Docker Compose Deployment
@@ -236,7 +232,7 @@ docker run -d --name deno-mcp-server ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
 version: "3.8"
 services:
   deno-mcp:
-    image: sudsarkar13/deno-mcp:1.0.9
+    image: sudsarkar13/deno-mcp:1.0.10
     container_name: deno-mcp-server
     restart: unless-stopped
     ports:

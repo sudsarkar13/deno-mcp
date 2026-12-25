@@ -1,4 +1,4 @@
-[![CI/CD Pipeline](https://github.com/sudsarkar13/deno-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sudsarkar13/deno-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![npm version](https://img.shields.io/npm/v/@sudsarkar13/deno-mcp.svg)](https://www.npmjs.com/package/@sudsarkar13/deno-mcp)
+[![CI/CD Pipeline](https://github.com/sudsarkar13/deno-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/sudsarkar13/deno-mcp/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT) [![npm version](https://img.shields.io/npm/v/@sudsarkar13/deno-mcp.svg)](https://www.npmjs.com/package/@sudsarkar13/deno-mcp) [![M8ven Score](https://m8ven.ai/badge/mcp/sudsarkar13/deno-mcp)](https://m8ven.ai/mcp/sudsarkar13/deno-mcp?s=readme)
 
 # Deno MCP Tools
 
@@ -53,7 +53,28 @@ For comprehensive release procedures, see the **[Release Guide](.github/RELEASE_
 
 ## Installation
 
+### Automatic Updates (Recommended)
+
+Let your MCP client start the server with `npx`. There is nothing to install, and each start uses the latest published version:
+
+```json
+{
+ "mcpServers": {
+  "deno-tools": {
+   "command": "npx",
+   "args": ["-y", "@sudsarkar13/deno-mcp@latest"]
+  }
+ }
+}
+```
+
+Keep the `@latest` tag. Without it, `npx` can reuse an older copy that is already installed. A running server is not replaced, so restart your client to pick up a new release.
+
+To stay on one version, replace `latest` with that version number.
+
 ### NPM Package Installation
+
+A global install does not update itself. Run the same command again to update, or switch to the `npx` configuration above.
 
 ```bash
 npm install -g @sudsarkar13/deno-mcp
@@ -357,11 +378,11 @@ The Deno MCP Server is available as Docker images from multiple registries:
 ```bash
 # Latest version
 docker pull sudsarkar13/deno-mcp:latest
-docker pull sudsarkar13/deno-mcp:1.0.9
+docker pull sudsarkar13/deno-mcp:1.0.10
 
 # Multi-platform support (AMD64 + ARM64)
-docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/amd64
-docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/arm64
+docker pull sudsarkar13/deno-mcp:1.0.10 --platform linux/amd64
+docker pull sudsarkar13/deno-mcp:1.0.10 --platform linux/arm64
 ```
 
 ### GitHub Container Registry (GHCR)
@@ -369,11 +390,11 @@ docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/arm64
 ```bash
 # Latest version
 docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:latest
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10
 
 # Multi-platform support
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9 --platform linux/amd64
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9 --platform linux/arm64
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10 --platform linux/amd64
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10 --platform linux/arm64
 ```
 
 ### Platform Support
@@ -383,6 +404,20 @@ docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9 --platform linux/arm64
 - **Cross-platform**: Automatic platform detection and optimization
 
 ## Changelog
+
+### v1.0.10 - 2026-12-25
+
+#### Added
+
+- **Automatic Updates**: Documented an `npx` configuration that starts the latest published version
+
+#### Fixed
+
+- **Version Reporting**: The server now reports its real version to MCP clients
+
+#### Security
+
+- **Dependencies**: Updated the MCP SDK and other vulnerable packages
 
 ### v1.0.9 - 2025-12-20
 

@@ -34,30 +34,26 @@ The Deno MCP Server can be hosted in multiple ways depending on your needs:
 
 ### Quick Start
 
-1. **Install globally via NPM**:
+1. **Run the server**:
 
 ```bash
-npm install -g @sudsarkar13/deno-mcp
+npx -y @sudsarkar13/deno-mcp@latest
 ```
 
-2. **Run the server**:
-
-```bash
-deno-mcp
-```
-
-3. **Configure your MCP client**:
+2. **Configure your MCP client**:
 
 ```json
 {
  "mcpServers": {
   "deno-mcp": {
-   "command": "deno-mcp",
-   "args": []
+   "command": "npx",
+   "args": ["-y", "@sudsarkar13/deno-mcp@latest"]
   }
  }
 }
 ```
+
+Each start uses the latest published version. For a fixed version, install globally with `npm install -g @sudsarkar13/deno-mcp` and set `command` to `deno-mcp`.
 
 ### Local Development Setup
 
@@ -90,7 +86,7 @@ npm run inspector
 
 ### For End Users
 
-The simplest way for users to access your MCP server:
+Use a global install to control when the server updates. It stays on the installed version until you run the install command again:
 
 1. **Installation**:
 
@@ -170,11 +166,11 @@ The Deno MCP Server is available from multiple container registries with full mu
 ```bash
 # Pull latest version
 docker pull sudsarkar13/deno-mcp:latest
-docker pull sudsarkar13/deno-mcp:1.0.9
+docker pull sudsarkar13/deno-mcp:1.0.10
 
 # Platform-specific pulls (optional - Docker auto-detects)
-docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/amd64
-docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/arm64
+docker pull sudsarkar13/deno-mcp:1.0.10 --platform linux/amd64
+docker pull sudsarkar13/deno-mcp:1.0.10 --platform linux/arm64
 ```
 
 #### GitHub Container Registry (GHCR)
@@ -182,11 +178,11 @@ docker pull sudsarkar13/deno-mcp:1.0.9 --platform linux/arm64
 ```bash
 # Pull latest version
 docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:latest
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10
 
 # Platform-specific pulls
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9 --platform linux/amd64
-docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9 --platform linux/arm64
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10 --platform linux/amd64
+docker pull ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10 --platform linux/arm64
 ```
 
 #### Multi-Platform Support
@@ -204,14 +200,14 @@ docker run -d \
   --name deno-mcp-server \
   -p 3000:3000 \
   -v $(pwd)/workspace:/workspace \
-  sudsarkar13/deno-mcp:1.0.9
+  sudsarkar13/deno-mcp:1.0.10
 
 # Using GitHub Container Registry
 docker run -d \
   --name deno-mcp-server \
   -p 3000:3000 \
   -v $(pwd)/workspace:/workspace \
-  ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.9
+  ghcr.io/sudsarkar13/deno-mcp/deno-mcp:1.0.10
 ```
 
 ### Building Your Own Image
