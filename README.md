@@ -4,12 +4,6 @@
 
 A comprehensive MCP (Model Context Protocol) server that provides secure access to the complete Deno CLI toolchain. This server enables AI assistants and compatible clients to interact with Deno's development tools through a standardized protocol.
 
-## 🚨 Important Notice for Contributors & Maintainers
-
-**NPM Authentication Update (December 2025)**: npm has permanently revoked all classic tokens. If you're experiencing CI/CD publishing failures, please follow the **[NPM Migration Guide](.github/NPM_MIGRATION_GUIDE.md)** immediately.
-
-For comprehensive release procedures, see the **[Release Guide](.github/RELEASE_GUIDE.md)**.
-
 ## Features
 
 ### 🚀 Execution Tools
@@ -312,6 +306,10 @@ If you encounter "not connected" errors:
 3. Make your changes
 4. Add tests for new functionality
 5. Submit a pull request
+
+## Releasing
+
+Maintainers can follow the [Release Guide](.github/RELEASE_GUIDE.md). Releases reach npm through [trusted publishing](.github/NPM_MIGRATION_GUIDE.md).
 
 ## License
 

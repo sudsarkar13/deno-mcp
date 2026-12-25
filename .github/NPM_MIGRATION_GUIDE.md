@@ -1,209 +1,54 @@
-# NPM Authentication Migration Guide
+# NPM Publishing Setup
 
-**⚠️ URGENT ACTION REQUIRED**
+The `publish-npm` job in `ci.yml` publishes to npm with [trusted publishing](https://docs.npmjs.com/trusted-publishers). GitHub Actions proves its identity to npm for each release, so there is no `NPM_TOKEN` to create or rotate.
 
-This guide provides immediate steps to fix npm authentication issues caused by the December 9, 2025 npm security update that permanently revoked all classic tokens.
+This replaces granular tokens that bypass 2FA. npm plans to [stop direct publishing with those tokens on February 28, 2027](https://github.blog/changelog/2026-12-14-npm-ending-bypass-2fa-direct-publishing-feb-28-2027-whats-next-ga/).
 
-## 🚨 Critical Issue
+## Connect npm to this repository
 
-**What happened:** npm permanently revoked all classic tokens on December 9, 2025. Your CI/CD pipeline will fail to publish packages until this is fixed.
+You need to be a maintainer of the package and have 2FA enabled on your npm account.
 
-**Impact:** Automated releases are broken and will fail with authentication errors.
+### On npmjs.com
 
-**Solution:** Replace classic tokens with granular access tokens.
+1. Open the package on npmjs.com and go to **Settings**.
+2. Under **Trusted publishing**, select **GitHub Actions**.
+3. Enter these values exactly. They are case-sensitive.
 
-## ⏰ Immediate Action Plan
+   | Field                | Value                  |
+   | -------------------- | ---------------------- |
+   | Organization or user | `sudsarkar13`          |
+   | Repository           | `deno-mcp`             |
+   | Workflow filename    | `ci.yml`               |
+   | Environment name     | Leave empty            |
+   | Allowed actions      | Turn on `npm publish`  |
 
-### Step 1: Create New Granular Access Token (5 minutes)
+4. Save.
 
-**Option A: Using npm Website (STRONGLY RECOMMENDED)**
+### From a terminal
 
-**⚠️ CRITICAL: npm CLI Cannot Create Granular Tokens Properly**
-
-The npm CLI has severe limitations for granular token creation:
-
-- `--type=granular` flag is deprecated and causes errors
-- CLI cannot specify package scopes (required for granular tokens)  
-- Multiple authentication and permission issues
-- **Web interface is the ONLY reliable method**
-
-**Use the web interface instead:**
-
-**Option B: Using npm CLI (NOT RECOMMENDED - Will Likely Fail)**
+This does the same thing and needs npm 11.15.0 or later:
 
 ```bash
-# ❌ This will likely fail - npm CLI cannot handle granular tokens properly
-# The CLI lacks package/scope specification capabilities required for granular tokens
-# Error: "You must have at least one package / scope or organization added to this token"
-
 npm login
-npm token create --name="GitHub Actions CI/CD deno-mcp $(date +%Y-%m-%d)" --description="CI/CD token for deno-mcp project"
+npm trust github @sudsarkar13/deno-mcp --file ci.yml --repo sudsarkar13/deno-mcp --allow-publish
 ```
 
-**Option A: Using npm Website (MANDATORY)**
+A new connection expires if nothing is published through it within 2 days, so set it up just before a release. npm does not check the values until the first publish.
 
-1. Visit: <https://www.npmjs.com/settings/~/tokens>
-2. Click "Generate New Token"
-3. Select "Granular Access Token"
-4. Configure:
-   - **Token Name**: `GitHub Actions CI/CD deno-mcp`
-   - **Expiration**: 90 days (maximum allowed)
-   - **Packages**: Select `@sudsarkar13/deno-mcp`
-   - **Permissions**: Read and write
-   - **IP Allowlist**: Leave empty (0.0.0.0/0)
-   - **2FA Bypass**: ✅ Enable (required for CI/CD)
-5. Click "Generate Token"
-6. **Copy the token immediately** (starts with `npm_`)
+## After the first successful release
 
-### Step 2: Update GitHub Repository Secret (2 minutes)
+1. In the package settings, under **Publishing access**, select **Require two-factor authentication and disallow tokens**.
+2. Revoke the old publish token at <https://www.npmjs.com/settings/~/tokens>.
+3. Delete the unused GitHub secret:
 
-1. **Navigate to repository secrets:**
-   - Go to: <https://github.com/sudsarkar13/deno-mcp/settings/secrets/actions>
+   ```bash
+   gh secret delete NPM_TOKEN --repo sudsarkar13/deno-mcp
+   ```
 
-2. **Update NPM_TOKEN secret:**
-   - Find the `NPM_TOKEN` secret
-   - Click "Update"
-   - Paste the new granular access token
-   - Click "Update secret"
+## Troubleshooting
 
-3. **Verify the secret is updated:**
-   - The secret should show "Updated X seconds ago"
+**`ENEEDAUTH` or `Unable to authenticate`**: the connection is missing, expired or does not match. Compare it with the table above. A connection cannot be edited, so delete it and create it again.
 
-### Step 3: Test the Fix (5 minutes)
+**Repository mismatch**: `repository.url` in `package.json` must point to `sudsarkar13/deno-mcp`.
 
-**Test with a dummy release:**
-
-```bash
-# 1. Clone your repository
-git clone https://github.com/sudsarkar13/deno-mcp.git
-cd deno-mcp
-
-# 2. Create a test tag
-git tag test-npm-auth-v$(date +%s)
-
-# 3. Push the tag to trigger CI/CD
-git push origin test-npm-auth-v$(date +%s)
-
-# 4. Monitor the GitHub Actions
-# Go to: https://github.com/sudsarkar13/deno-mcp/actions
-# Watch for the publish-npm job to succeed
-
-# 5. Clean up test tag after verification
-git tag -d test-npm-auth-v$(date +%s)
-git push origin --delete test-npm-auth-v$(date +%s)
-```
-
-## 🔧 Verification Checklist
-
-- [ ] New granular access token created
-- [ ] GitHub secret `NPM_TOKEN` updated with new token
-- [ ] Test CI/CD pipeline passes
-- [ ] NPM publish job succeeds
-- [ ] Package appears on npm registry
-- [ ] Test tag cleaned up
-
-## 🚨 If You Still Have Issues
-
-### Common Error Messages and Solutions
-
-**Error**: `npm ERR! 403 Forbidden`
-**Solution**: Token permissions incorrect. Ensure:
-
-- Token type is "Granular Access Token"
-- Permissions are "Read and write"
-- Package scope includes `@sudsarkar13/deno-mcp`
-- 2FA Bypass is enabled
-
-**Error**: `npm ERR! need auth`
-**Solution**: Token not properly set in GitHub secrets. Double-check:
-
-- Secret name is exactly `NPM_TOKEN`
-- Token value starts with `npm_`
-- No extra spaces or characters
-
-**Error**: `npm ERR! publish failed, need 2-factor auth`
-**Solution**: 2FA bypass not enabled. Update token settings:
-
-- Go to npm token settings
-- Enable "Bypass 2FA" for the token
-
-### Emergency Contact
-
-If you continue having issues:
-
-1. Check GitHub Actions logs for detailed error messages
-2. Verify token permissions on npm website
-3. Contact: <sudsarkar13@gmail.com>
-
-## 📅 Token Rotation Schedule
-
-**⚠️ IMPORTANT**: Granular tokens expire every 90 days maximum.
-
-**Set up calendar reminders:**
-
-- **Next rotation**: 60 days from today
-- **Reminder**: "Rotate npm token for deno-mcp project"
-- **Include**: Link to this guide
-
-**Rotation Process:**
-
-1. Create new granular token (same process as above)
-2. Update GitHub secret
-3. Test with dummy release
-4. Revoke old token: `npm token revoke <old-token-id>`
-
-## 🔒 Long-term Security Recommendation
-
-**Consider OIDC Trusted Publishing** (most secure, no token management):
-
-1. **Benefits:**
-   - No token rotation needed
-   - Enhanced security
-   - No secrets management
-
-2. **Setup** (future enhancement):
-   - Configure trusted publisher on npm
-   - Update CI/CD workflow for OIDC
-   - Remove token-based authentication
-
-3. **Timeline:**
-   - Current: Use granular tokens (immediate fix)
-   - Future: Migrate to OIDC when ready
-
-## 📋 Quick Reference Commands
-
-```bash
-# ❌ CLI token creation is broken for granular tokens - DO NOT USE
-# npm token create --name="GitHub Actions CI/CD" --description="CI/CD token"
-# Error: "You must have at least one package / scope or organization added"
-
-# ✅ ONLY reliable method: Use web interface
-# Visit: https://www.npmjs.com/settings/~/tokens
-
-# List existing tokens
-npm token list
-
-# Revoke token
-npm token revoke <token-id>
-
-# Test authentication
-npm whoami
-
-# Test CI/CD pipeline
-git tag test-v$(date +%s) && git push origin test-v$(date +%s)
-```
-
-**🚨 CRITICAL**: npm CLI cannot create granular tokens. You MUST use the web interface:
-<https://www.npmjs.com/settings/~/tokens>
-
----
-
-**Status**: ✅ Complete this migration immediately to restore automated releases.
-
-**Estimated Time**: 15 minutes total
-
-**Priority**: 🚨 CRITICAL - Blocks all releases until fixed
-
----
-
-*This guide addresses the npm security update from December 9, 2025. Keep this document for future token rotations.*
+After fixing the connection, choose **Re-run all jobs** on the release run. **Re-run failed jobs** does not work because the cleanup job has already deleted the build artifact.
